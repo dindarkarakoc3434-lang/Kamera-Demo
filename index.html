@@ -25,7 +25,9 @@
 <br><br>
 
 <canvas id="foto"></canvas>
-
+  
+  <br>
+<button onclick="gonder()">📩 Fotoğrafı Bana Gönder</button>
 <script>
 async function ac(){
 try {
@@ -43,7 +45,16 @@ c.width=v.videoWidth;
 c.height=v.videoHeight;
 c.getContext("2d").drawImage(v,0,0);
 }
-</script>
+
+  async function gonder(){
+  const c = document.getElementById("foto");
+  c.toBlob(async function(blob){
+    if(!blob) return;
+    const dosya = new File([blob],"fotograf.jpg",{type:"image/jpeg"});
+    await navigator.share({files:[dosya],title:"Fotoğraf"});
+  },"image/jpeg");
+}
+  </script>
 
 </body>
 </html>
